@@ -21,11 +21,14 @@ export default function DrawingCanvas({ imageSrc }: DrawingCanvasProps) {
     );
   }
 
+  // 파일명에서 도면 설명 추출 (예: 00_overall.png → 00 overall)
+  const fileName = imageSrc.split('/').pop()?.replace(/\.png$/, '').replace(/_/g, ' ') || '도면';
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <Image
         src={imageSrc}
-        alt="도면"
+        alt={`건설 도면: ${fileName}`}
         fill
         style={{ objectFit: 'contain' }}
         priority={true}

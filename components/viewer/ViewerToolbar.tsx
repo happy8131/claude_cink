@@ -24,6 +24,7 @@ export default function ViewerToolbar({
         variant="outline"
         onClick={onZoomIn}
         title="확대"
+        aria-label="확대"
         className="h-9 w-9"
       >
         <ZoomIn className="h-4 w-4" />
@@ -34,6 +35,7 @@ export default function ViewerToolbar({
         variant="outline"
         onClick={onZoomOut}
         title="축소"
+        aria-label="축소"
         className="h-9 w-9"
       >
         <ZoomOut className="h-4 w-4" />
@@ -46,6 +48,7 @@ export default function ViewerToolbar({
         variant="outline"
         onClick={onFit}
         title="화면에 맞추기"
+        aria-label="화면에 맞추기"
         className="h-9 w-9"
       >
         <Maximize2 className="h-4 w-4" />

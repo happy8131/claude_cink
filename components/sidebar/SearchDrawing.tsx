@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Drawing } from '@/types/drawing';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,8 @@ interface SearchDrawingProps {
   drawings: Record<string, Drawing>;
   selectedDrawingId: string | null;
   onSelectDrawing: (drawingId: string) => void;
+  onSelectDiscipline?: (discipline: string) => void;
+  onSelectRevision?: (version: string) => void;
 }
 
 /**
@@ -32,9 +34,28 @@ export default function SearchDrawing({
   drawings,
   selectedDrawingId,
   onSelectDrawing,
+  onSelectDiscipline,
+  onSelectRevision,
 }: SearchDrawingProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // 컨테이너 외부 클릭 시 드롭다운 닫기
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }
+  }, [isOpen]);
 
   // 도면, 공종, 리비전 통합 검색
   const searchResults = useMemo(() => {
@@ -106,7 +127,7 @@ export default function SearchDrawing({
   };
 
   return (
-    <div className="relative w-full">
+    <div ref={containerRef} className="relative w-full">
       {/* 검색 입력 필드 */}
       <div className="relative">
         <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
@@ -139,8 +160,8 @@ export default function SearchDrawing({
             </div>
           ) : (
             <div className="py-1">
-              {searchResults.map((result, idx) => (
-                <div key={`${result.drawingId}-${result.matchedText}-${idx}`}>
+              {searchResults.map((result) => (
+                <div key={`${result.type}-${result.drawingId}-${result.displayText}`}>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -152,6 +173,19 @@ export default function SearchDrawing({
                     )}
                     onClick={() => {
                       onSelectDrawing(result.drawingId);
+
+                      // 검색 결과 유형에 따라 discipline과 revision 선택
+                      if (result.type === 'discipline' && onSelectDiscipline) {
+                        onSelectDiscipline(result.matchedText);
+                      } else if (result.type === 'revision' && onSelectDiscipline && onSelectRevision) {
+                        // revision 결과는 discipline 정보가 필요 - displayText에서 추출
+                        const parts = result.displayText.split(' - ');
+                        if (parts.length >= 2) {
+                          onSelectDiscipline(parts[1]);
+                          onSelectRevision(result.matchedText);
+                        }
+                      }
+
                       setIsOpen(false);
                       setSearchQuery('');
                     }}

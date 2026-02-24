@@ -9,5 +9,5 @@ import { ProjectMetadata } from '@/types/drawing';
  * AppLayout은 클라이언트 컴포넌트로 metadata를 prop으로 받아 Zustand store 초기화
  */
 export default function Home() {
-  return <AppLayout metadata={metadata as unknown as ProjectMetadata} />;
+  return <AppLayout metadata={metadata as ProjectMetadata} />;
 }

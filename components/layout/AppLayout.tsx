@@ -23,11 +23,9 @@ export default function AppLayout({ metadata }: AppLayoutProps) {
 
   // metadata를 store에 초기화 + 기본 도면(전체 배치도) 자동 선택
   useEffect(() => {
-    if (metadata) {
-      setMetadata(metadata);
-      // 전체 배치도(id="00")를 기본으로 선택
-      selectDrawing('00');
-    }
+    setMetadata(metadata);
+    // 전체 배치도(id="00")를 기본으로 선택
+    selectDrawing('00');
   }, [metadata, setMetadata, selectDrawing]);
 
   return (
@@ -36,12 +34,10 @@ export default function AppLayout({ metadata }: AppLayoutProps) {
       <AppHeader />
 
       {/* 메인 영역: 사이드바 + 뷰어 */}
-      {metadata && (
-        <div className="flex flex-1 overflow-hidden">
-          <AppSidebar metadata={metadata} />
-          <DrawingViewer />
-        </div>
-      )}
+      <div className="flex flex-1 overflow-hidden">
+        <AppSidebar metadata={metadata} />
+        <DrawingViewer />
+      </div>
 
       {/* 하단 정보 패널 */}
       <InfoPanel />

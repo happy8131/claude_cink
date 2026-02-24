@@ -5,6 +5,9 @@ import type { ProjectMetadata } from '@/types/drawing';
 import {
   useDrawingStore,
   selectCurrentDrawing,
+  selectCurrentDisciplineName,
+  selectCurrentRegionKey,
+  selectCurrentRevisionVersion,
 } from '@/lib/store';
 import { getRegionKeys, getRevisions } from '@/lib/metadata';
 import SearchDrawing from '../sidebar/SearchDrawing';
@@ -26,16 +29,17 @@ interface AppSidebarProps {
  * 4. 리비전 목록 (선택된 공종/지역의 리비전)
  */
 export default function AppSidebar({ metadata }: AppSidebarProps) {
-  const {
-    selectedDrawingId,
-    selectedDiscipline,
-    selectedRegionKey,
-    selectedRevisionVersion,
-    selectDrawing,
-    selectDiscipline,
-    selectRegion,
-    selectRevision,
-  } = useDrawingStore();
+  // 개별 selector 사용으로 불필요한 리렌더링 방지
+  const selectedDrawingId = useDrawingStore((state) => state.selectedDrawingId);
+  const selectedDiscipline = useDrawingStore(selectCurrentDisciplineName);
+  const selectedRegionKey = useDrawingStore(selectCurrentRegionKey);
+  const selectedRevisionVersion = useDrawingStore(selectCurrentRevisionVersion);
+
+  // Action 함수들
+  const selectDrawing = useDrawingStore((state) => state.selectDrawing);
+  const selectDiscipline = useDrawingStore((state) => state.selectDiscipline);
+  const selectRegion = useDrawingStore((state) => state.selectRegion);
+  const selectRevision = useDrawingStore((state) => state.selectRevision);
 
   // 현재 선택된 도면
   const currentDrawing = useMemo(() => {
@@ -77,6 +81,8 @@ export default function AppSidebar({ metadata }: AppSidebarProps) {
             drawings={metadata.drawings}
             selectedDrawingId={selectedDrawingId}
             onSelectDrawing={selectDrawing}
+            onSelectDiscipline={selectDiscipline}
+            onSelectRevision={selectRevision}
           />
         </div>
 

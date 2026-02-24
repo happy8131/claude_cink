@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
 import type { Drawing, DrawingTreeNode } from '@/lib/metadata';
 import { buildDrawingTree } from '@/lib/metadata';
@@ -21,7 +22,7 @@ export default function DrawingTree({
   selectedDrawingId,
   onSelect,
 }: DrawingTreeProps) {
-  const treeNodes = buildDrawingTree(drawings);
+  const treeNodes = useMemo(() => buildDrawingTree(drawings), [drawings]);
 
   return (
     <div className="space-y-1">

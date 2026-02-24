@@ -18,9 +18,9 @@ export default function DrawingViewer() {
   // 이미지 변경 시 transform 초기화 (자동 fit)
   useEffect(() => {
     if (transformRef.current && imageSrc) {
-      setTimeout(() => {
+      requestAnimationFrame(() => {
         transformRef.current?.resetTransform();
-      }, 0);
+      });
     }
   }, [imageSrc]);
 
