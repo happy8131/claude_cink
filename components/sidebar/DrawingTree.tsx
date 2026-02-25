@@ -2,7 +2,8 @@
 
 import { useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
-import type { Drawing, DrawingTreeNode } from '@/lib/metadata';
+import type { Drawing } from '@/types/drawing';
+import type { DrawingTreeNode } from '@/lib/metadata';
 import { buildDrawingTree } from '@/lib/metadata';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';

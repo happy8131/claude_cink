@@ -11,7 +11,7 @@ import { useCurrentBreadcrumb } from '@/lib/store';
 export default function AppHeader() {
   const breadcrumb = useCurrentBreadcrumb();
 
-  const items = [
+  const items: { label: string; icon?: typeof Building2 }[] = [
     {
       label: breadcrumb.projectName || 'CINK',
       icon: Building2,
@@ -22,7 +22,7 @@ export default function AppHeader() {
   if (breadcrumb.drawingName) {
     items.push({
       label: breadcrumb.drawingName,
-    });
+    }); 
   }
 
   // 공종명
